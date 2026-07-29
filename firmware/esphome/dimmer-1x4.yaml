@@ -1,0 +1,121 @@
+esphome:
+  name: dimmer-1x4 ## CHANGE ME!!
+  friendly_name: ESPHome-Smart-Dimmer-1x4-V2## CHANGE ME!!
+
+esp32:
+  board: esp32-c3-devkitm-1
+  framework:
+    type: esp-idf
+
+logger:
+
+api:
+
+ota:
+- platform: esphome
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  fast_connect: true 
+  power_save_mode: none
+  output_power: 8.5dB
+  #  Optional Static IP (Highly Recommended for stability reasons)
+  #manual_ip:
+  #  static_ip: "YOUR IP" ## CHANGE ME!!
+  #  gateway: "YOUR GATEWAY IP" ## CHANGE ME!!
+  #  subnet: "YOUR SUBNET" ## CHANGE ME!!
+  ap:
+    ssid: "dimmer-1x4"
+    password: "YOUR PASSWOED" ## CHANGE ME!!
+
+captive_portal:
+  
+external_components:
+  - source: github://pr#6693
+    refresh: 10s
+    components:
+      - husb238
+
+husb238:
+  id: husb_01
+
+i2c:
+  id: my_i2c_bus
+  sda: GPIO8
+  scl: GPIO9
+  scan: true
+
+binary_sensor:
+  - platform: husb238
+    attached: "PD Attached"
+
+sensor:
+  - platform: husb238
+    voltage: "Contracted Voltage"
+    current: "Contracted Current"
+    selected_voltage: "Selected Voltage"
+
+text_sensor:
+  - platform: husb238
+    status: "Last request status"
+    capabilities: "Capabilities"
+
+output:
+  - platform: ledc
+    pin: GPIO0
+    id: pwm_1
+    frequency: 1000Hz
+  - platform: ledc
+    pin: GPIO1
+    id: pwm_2
+    frequency: 1000Hz
+  - platform: ledc
+    pin: GPIO2
+    id: pwm_3
+    frequency: 1000Hz
+  - platform: ledc
+    pin: GPIO3
+    id: pwm_4
+    frequency: 1000Hz
+
+light:
+  - platform: monochromatic
+    output: pwm_1
+    name: "Dimmer 1"
+    id: dimmer_1
+    restore_mode: ALWAYS_OFF
+    on_turn_on:
+      - switch.turn_on: en_1
+    on_turn_off:
+      - switch.turn_off: en_1
+
+  - platform: monochromatic
+    output: pwm_2
+    name: "Dimmer 2"
+    id: dimmer_2
+    restore_mode: ALWAYS_OFF
+    on_turn_on:
+      - switch.turn_on: en_2
+    on_turn_off:
+      - switch.turn_off: en_2
+
+  - platform: monochromatic
+    output: pwm_3
+    name: "Dimmer 3"
+    id: dimmer_3
+    restore_mode: ALWAYS_OFF
+    on_turn_on:
+      - switch.turn_on: en_3
+    on_turn_off:
+      - switch.turn_off: en_3
+
+  - platform: monochromatic
+    output: pwm_4
+    name: "Dimmer 4"
+    id: dimmer_4
+    restore_mode: ALWAYS_OFF
+    on_turn_on:
+      - switch.turn_on: en_4
+    on_turn_off:
+      - switch.turn_off: en_4
