@@ -41,4 +41,4 @@ Desktop.ini
 secrets.yaml
 .env
 *.env
-hardware/pcb/esphome-smart-dimmer-1x4-V2-job.gbrjob
+*.gbrjob
